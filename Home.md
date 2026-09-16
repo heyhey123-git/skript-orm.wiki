@@ -1,1 +1,79 @@
-Welcome to the xiaojie-orm wiki!
+# xiaojie-orm
+
+写给 Skript 的 ORM。表描述一次，往后读写行都照 Skript 的写法来，SQL 由插件代劳。
+
+## 先说效果
+
+```sk
+create a connection to database "MySQL" with properties:
+    url: "jdbc:mysql://localhost:3306/mydb"
+    username: "root"
+    password: "123456"
+
+register a database table "users":
+    id: bigint, primary key, auto increment, not null
+    name: string(64), not null
+    age: int, nullable
+
+command /whois <text>:
+    trigger:
+        select one entity from table "users" and store the result in {_user::*}:
+            where all:
+                name = arg-1
+        if last database error is set:
+            send "查询失败: %last database error%" to sender
+            stop
+        send "name: %{_user::name}%, age: %{_user::age}%" to sender
+```
+
+```sk
+insert one entity into table "users" and wait:
+    values:
+        name: "Alice"
+        age: 25
+if last database error is set:
+    send "写入失败: %last database error%" to console
+```
+
+两段里都没有一句 SQL。语句由插件拼好，在服务端线程之外执行，回到脚本里依然是普通的变量和值，伸手就能用。
+
+## 环境要求
+
+| | |
+| --- | --- |
+| **Paper** | 26.2 或更高，本插件正是针对这条版本线编译的。 |
+| **Skript** | 2.16.2 或更高。版本不够时插件会自行禁用，并在控制台说明缘由。 |
+| **MySQL** | 打包的数据库实现，对着 MySQL 8 测过。驱动 Paper 自带，不必另装。 |
+| **SkBee** | 可选，只有 `nbtcompound` 列需要它。反过来说，没有 SkBee 时脚本本来也造不出 NBT 数据。 |
+
+## 安装
+
+1. 到 releases 页面取 `xiaojieorm-<version>.jar`，或者自己构建，见 [CONTRIBUTION.zh-CN.md](https://github.com/heyhey123-git/xiaojie-orm/blob/master/CONTRIBUTION.zh-CN.md)。
+2. 把 jar 与 Skript 一并放进 `plugins/`。
+3. 启动一次服务端，再把连接和建表写进脚本，`/sk reload` 即可。这两件事都由脚本完成，没有配置文件要改。
+
+## 三条规矩
+
+- **同一时刻只有一个连接。** `create a connection` 让那个库成为当前数据库。再建一个会顶替它，`disconnect from the current database` 则把它关掉。
+- **碰数据的操作都是 section。** 写入、读取、更新、删除各有各的语法和主体，读取必定等结果。
+- **失败是一个值。** 写了 `and wait` 的操作结束之后，`last database error` 里就是出错原因。一切顺利时它保持为空。
+
+## 文档
+
+| 页面 | 内容 |
+| --- | --- |
+| [快速上手](Getting-Started) | 从空脚本到存下第一行，最短的一条路。 |
+| [连接](Connections) | 连接属性、单连接规则、断开连接。 |
+| [表](Tables) | 列语法、全部类型、主键与修饰符，以及建表**不会**做的事。 |
+| [写入行](Writing-Rows) | 插入一行或多行、从变量插入、upsert，以及 `values` 块的写法。 |
+| [读取行](Reading-Rows) | 查一行、多行、分页、按 id，`where` 块，以及结果的形状。 |
+| [更新与删除](Updating-And-Deleting) | 按条件或按 id 更新、删除，以及 limit。 |
+| [错误与等待](Errors-And-Waiting) | `and wait`、`last database error`，以及哪些部分在后台跑。 |
+| [类型](Types) | 每种列类型接受什么、怎么存。 |
+| [排雷](Troubleshooting) | 会踩的坑：静默的改表、看不见的 NULL、没有 SkBee 时的 NBT。 |
+| [菜谱](Cookbook) | 脚本里最常用的几种写法，整段可抄。 |
+| [兼容性](Compatibility) | 版本、jar 里打包了什么、不支持什么。 |
+
+## 从源码构建
+
+`./gradlew build` 会在 `build/dist/` 生成 shaded jar，`./gradlew serverTest` 会拉起一个真实的 Paper 服务端跑插件自测。两者都写在 [CONTRIBUTION.zh-CN.md](https://github.com/heyhey123-git/xiaojie-orm/blob/master/CONTRIBUTION.zh-CN.md) 里。
