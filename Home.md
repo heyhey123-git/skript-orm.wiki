@@ -84,6 +84,7 @@ command /adduser <text> <integer>:
 | [排雷](Troubleshooting) | 会踩的坑：静默的改表、看不见的 NULL、没有 SkBee 时的 NBT。 |
 | [菜谱](Cookbook) | 脚本里最常用的几种写法，整段可抄。 |
 | [兼容性](Compatibility) | 版本、脚本能写的类型名、jar 里打包了什么、不支持什么。 |
+| [更新日志](https://github.com/heyhey123-git/skript-orm/blob/master/CHANGELOG.md) | 每个版本改了什么，也就是它 release 页面上写的内容。 |
 
 ## 从源码构建
 
