@@ -30,14 +30,11 @@ register a database table "users":
 | `time` | Skript 的 time | `INT` | |
 | `timespan` | Skript 的 timespan | `BIGINT` | |
 
-括号里的大小只对本身有大小概念的类型有意义：`string`、`uuid`、`location`。后两者的默认值本来就和内容匹配，
-所以通常只给 `string` 写大小。
+括号里的大小是给 `string` 的。`uuid` 就是 16 字节，`location` 有自己的序列化形式，而 PostgreSQL 对这两者都拒绝写大小；见 [表](Tables)。
 
 ### MongoDB
 
-上面那张表的“MySQL 存储”是 SQL 类型，`"MySQL"`、`"JDBC"` 与 `"PostgreSQL"` 建出来的就是它。`"MongoDB"`
-是底下没有 SQL 的那个类型名：文档里存的是 BSON，没有任何东西会变成 SQL 列，同一批逻辑类型的对应关系如下。
-这一实现其它不同之处在 [兼容性](Compatibility#mongodb)。
+上面那张表的“MySQL 存储”一列是 `"MySQL"` 与 `"JDBC"` 建出来的。`"PostgreSQL"` 接近但不相同：`tinyint` 是 `SMALLINT`、`float` 是 `REAL`、`double` 是 `DOUBLE PRECISION`，而所有二进制类型（`uuid`、`itemstack`、`location`、`bukkitserializable`、`nbtcompound`）都是 `BYTEA`，不接受大小——所以 `uuid(16)`、`location(2048)` 在那里会被拒绝，而不是被接受。`"MongoDB"` 是底下没有 SQL 的那个类型名：文档里存的是 BSON，没有任何东西会变成 SQL 列，同一批逻辑类型的对应关系如下。这一实现其它不同之处在 [兼容性](Compatibility#mongodb)。
 
 | 类型 | BSON |
 | --- | --- |
@@ -96,4 +93,9 @@ SQL NULL 是能表达的，而且有两条彼此独立的规则：
 
 ## 类型不匹配会怎样
 
-列放不下的值会让这次操作失败，而不是被近似地存进去；`last database error` 会说明是哪一列、期望什么。见 [错误与等待](Errors-And-Waiting)。
+列放不下的值会让这次操作失败，而不是被近似地存进去；`last database error` 会说明是哪一列、期望什么。这句话有两处要注意别理解得太满：
+
+- **整型越界在发出语句之前就会被检查。** `tinyint` 是 −128…127，`int` 是 −2147483648…2147483647，`bigint` 是 64 位；超出范围的值会被**报出来**，而不是被削成能放下的那个数。而**小数写进整型列仍然向零截断**——Skript 在别处对 `1.7` 就是这么做的：`int` 列写 `1.7`，存进去的是 `1`。
+- **`float` 只留 4 字节，`double` 只精确到 2^53。** `0.1` 写进 `float` 列，读回来是 `0.10000000149011612`；`bigint` 量级的数写进 `double` 列会丢低位。这两条是列类型本身的性质，插件拦不了。
+
+见 [错误与等待](Errors-And-Waiting)。

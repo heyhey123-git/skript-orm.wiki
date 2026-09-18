@@ -9,7 +9,8 @@
 | `create a connection` | 总是 | 不接受也不需要 `and wait`。 |
 | `register a database table` | 总是 | 同上。 |
 | `in connection` | 不等 | 块里的语句各自决定；切换本身不做数据库工作。 |
-| `use connection`、`make ... the default` | 不等 | 它们只改变后续语句用哪条连接。 |
+| `use connection` | 不等 | 它只改变后续语句用哪条连接。 |
+| `make ... the default` | 总是 | 关闭让出角色的那条连接是它的一部分。 |
 | `select one`、`select many`、`select page`、`select ... by id` | 总是 | 读操作没拿到行之前无事可做。 |
 | `insert`、`insert many`、`insert ... if absent`、`update`、`upsert`、`delete` | 总是 | 写入之后的语句等改动被数据库接收后才执行。 |
 | `disconnect ...` | 下一行会等 | 异步执行，但 trigger 会在它结束之后继续。各写法都不报成功。 |
@@ -35,6 +36,7 @@ send "已保存。" to console
 - `store affected rows` 的变量正好相反：**每条**写了这个子句的语句都会清空它，事务里也一样，因为数字绝不该比产生它的那条语句活得更久。见 [影响行数](Affected-Rows)。
 - 没有错误时它渲染成 `<none>`，所以请用 `is set` 判断，而不是拿文本比较。
 - 失败会设置它，成功则让它保持为空：干得好好的语句没什么可说的，所以它后面的语句可以把“空”当作成功。
+- **失败不会停住 trigger。** 失败的语句之后的语句照常执行，所以本页的例子都是自己检查槽位、自己 `stop`。后面几句依赖"这次确实写进去了"的脚本，也得这么做。
 - 失败同时会连着脚本行号写进控制台。脚本读的是那个槽位，管理员读的是控制台那行。
 
 ## 先写后读
