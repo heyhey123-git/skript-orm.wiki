@@ -1,5 +1,7 @@
 # 兼容性
 
+**简体中文** | [English](Compatibility-EN)
+
 ## 版本
 
 | | |

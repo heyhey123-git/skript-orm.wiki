@@ -1,5 +1,7 @@
 # 读取行
 
+**简体中文** | [English](Reading-Rows-EN)
+
 读取行有四条语句：`select one`、`select many`、`select page`、`select entity ... by id`。它们都会等结果，
 所以紧跟其后的语句已经拿到数据了。
 

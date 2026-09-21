@@ -6,6 +6,8 @@
 
 写给 Skript 的 ORM。表描述一次，往后读写行都照 Skript 的写法来，SQL 由插件代劳。
 
+**简体中文** | [English](Home-EN)
+
 ## 先说效果
 
 ```sk

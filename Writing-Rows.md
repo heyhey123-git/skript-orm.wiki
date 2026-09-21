@@ -1,5 +1,7 @@
 # 写入行
 
+**简体中文** | [English](Writing-Rows-EN)
+
 写入行有五条语句：`insert one`、`insert many`、`insert entity if absent`、`upsert one entity`，以及用于
 已有行的 `update`。它们描述行的方式是一样的。
 

@@ -1,5 +1,7 @@
 # 菜谱
 
+**简体中文** | [English](Cookbook-EN)
+
 整段可抄的写法，只使用文档其它页面里出现过的语法。
 
 下面每段代码在 [`docs/examples/cookbook.sk`](https://github.com/heyhey123-git/skript-orm/blob/master/docs/examples/cookbook.sk) 里都有一份副本，CI 会在真实服务端上解析它，
