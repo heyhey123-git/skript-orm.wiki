@@ -88,6 +88,7 @@ and hands results back as ordinary Skript variables and values.
 | [Getting started](Getting-Started-EN) | The shortest path from an empty script to a stored row. |
 | [Connections](Connections-EN) | Connection properties, named connections, switching, disconnecting. |
 | [Tables](Tables-EN) | Column syntax, every type, keys and modifiers, and what registering does not do. |
+| [Raw statements](Raw-Statements-EN) | Statements you write yourself: what they skip, what they still owe, and why they are unsafe. |
 | [Writing rows](Writing-Rows-EN) | Insert one, insert many, insert from a variable, upsert, `values` blocks. |
 | [Reading rows](Reading-Rows-EN) | Select one, many, page and by id, `where` blocks, and the shape of a result. |
 | [Updating and deleting](Updating-And-Deleting-EN) | Update and delete by condition or by id, and limits. |
