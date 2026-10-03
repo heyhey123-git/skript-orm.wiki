@@ -2,15 +2,11 @@
 
 [简体中文](Getting-Started) | **English**
 
-Build a working script that connects to a database, stores a row, and reads it back.
-The other pages provide reference material when you need more detail.
-
-Assumes the plugin is installed: see [Requirements](Home-EN#requirements) and
-[Install](Home-EN#install).
+This guide builds a script that connects to a database, stores a row, and reads it back. Install the plugin first; see [Requirements](Home-EN#requirements) and [Install](Home-EN#install).
 
 ## 1. Connect
 
-A connection is made by a script, not by a config file:
+Create the connection in your script:
 
 ```sk
 on load:
@@ -64,8 +60,7 @@ The write waits for completion, so `last database error` reflects this operation
 runs. Database errors are available there, not just in the console. Every statement waits, with or
 without `and wait`; see [Errors and waiting](Errors-And-Waiting-EN).
 
-`id` is not in the values because the database assigns it. If you need it afterwards, write your own
-value for it and use `upsert` instead; see [Cookbook](Cookbook-EN).
+The database assigns `id` because it is omitted from `values`. The plugin does not return generated ids. To know the id in your script, assign it yourself and use `upsert`; see [Cookbook](Cookbook-EN).
 
 ## 4. Read it back
 
@@ -121,6 +116,7 @@ on load:
         age: int, nullable
     if last database error is set:
         send "Table registration failed: %last database error%" to console
+        stop
 
 command /adduser <text> <integer>:
     trigger:
@@ -160,9 +156,9 @@ Other scripts should reuse the connection or create their own with `named`. See
 
 | If you want to | Read |
 | --- | --- |
-| Know what a column may say, and what registering does not do | [Tables](Tables-EN) |
+| Define columns and understand table registration | [Tables](Tables-EN) |
 | Store many rows at once, or update-or-insert | [Writing rows](Writing-Rows-EN) |
 | Filter, page, or read by id | [Reading rows](Reading-Rows-EN) |
 | Understand exactly when `last database error` is set | [Errors and waiting](Errors-And-Waiting-EN) |
 | Store an item stack, a location, a date, an NBT compound | [Types](Types-EN) |
-| Find out why something silently did nothing | [Troubleshooting](Troubleshooting-EN) |
+| Diagnose an operation that had no effect | [Troubleshooting](Troubleshooting-EN) |
