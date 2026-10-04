@@ -218,8 +218,8 @@ but this table alone cannot establish the cause or predict elapsed time from row
 Affected or stored row counts were checked, and the 10 000-row read was refused as expected. The current
 report does not treat the gap as plugin CPU time: it is the largest interval between tick-observer
 executions, and it includes scheduler and host activity. The run predates the later MySQL
-`max_allowed_packet` fix in commit `21898af`; repeat the benchmark after that fix is pushed if
-the exact current MySQL path is needed.
+`max_allowed_packet` fix in commit `21898af`. The revised Run #7 below includes that fix and the
+local-variable changes.
 
 The sections below distinguish the available measurements from planned ones and show
 where each metric can be collected.
